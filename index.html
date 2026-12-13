@@ -58,99 +58,103 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="brand" onclick="toggleAbout(false)"><div class="brand-mark">SX</div><span>SXPROJECTS</span></div>
-      <div class="top-tag">Creative projects</div>
+      <div class="brand" onclick="verInicio()"><div class="brand-mark">SX</div><span>SXPROJECTS</span></div>
+      <div class="top-tag">Portafolio</div>
     </header>
 
-    <main id="home-view">
+    <main id="vista-inicio">
       <section class="hero">
-        <div class="eyebrow"><span class="dot"></span> Ideas into projects</div>
-        <h1>Welcome to<br><span>SXProjects.</span></h1>
-        <p class="intro">Un espacio para mis proyectos, creaciones y experimentos. Tecnología, diseño y creatividad en un solo lugar.</p>
+        <div class="eyebrow"><span class="dot"></span> Ideas y código</div>
+        <h1>Bienvenido a<br><span>SXProjects.</span></h1>
+        <p class="intro">Mis desarrollos, herramientas y experimentos reunidos en un mismo sitio.</p>
       </section>
 
       <section>
         <div class="section-head">
-          <h2>Proyectos destacados</h2>
-          <p>Una selección de lo que estoy creando.</p>
+          <h2>Creaciones</h2>
+          <p>Proyectos activos y anteriores.</p>
         </div>
         <div class="grid">
           <article class="card">
-            <div class="card-top"><div class="symbol">G</div><span class="status">Resource pack</span></div>
+            <div class="card-top"><div class="symbol">G</div><span class="status">Texturas MC</span></div>
             <h3>GENESIS</h3>
-            <p>Un universo visual para Minecraft, con una identidad oscura y detalles violetas.</p>
+            <p>Paquete visual oscuro con acentos violetas para Minecraft.</p>
           </article>
           <article class="card">
-            <div class="card-top"><div class="symbol">C</div><span class="status">Browser</span></div>
+            <div class="card-top"><div class="symbol">C</div><span class="status">Navegador</span></div>
             <h3>Chobiax</h3>
-            <p>Un navegador propio, pensado para ofrecer una experiencia simple y personalizada.</p>
+            <p>Explorador web ligero diseñado a mi gusto.</p>
           </article>
           <article class="card">
             <div class="card-top"><div class="symbol">CL</div><span class="status">Archivado</span></div>
             <h3>Claubiax</h3>
-            <p>Un texture pack para Minecraft desarrollado anteriormente dentro del universo SXProjects (abandonado).</p>
+            <p>Antiguo pack de texturas para Minecraft ya descontinuado.</p>
           </article>
           <article class="card">
-            <div class="card-top"><div class="symbol">M</div><span class="status">Bootstrapper</span></div>
+            <div class="card-top"><div class="symbol">M</div><span class="status">Launcher</span></div>
             <h3>Mistrap</h3>
-            <p>Un bootstrapper personalizado para Roblox dentro del ecosistema SXProjects.</p>
+            <p>Iniciador modificado para ejecutar Roblox.</p>
           </article>
           <a href="https://github.com" target="_blank" class="card">
-            <div class="card-top"><div class="symbol">SX</div><span class="status">Game engine</span></div>
+            <div class="card-top"><div class="symbol">SX</div><span class="status">Motor FNF</span></div>
             <h3>Sxbiax Engine</h3>
-            <p>Un engine de Friday Night Funkin' basado en Psych Engine, con desarrollo propio.</p>
-            <span class="card-link">Ver en GitHub →</span>
+            <p>Versión personalizada de Psych Engine con mejoras propias.</p>
+            <span class="card-link">Abrir repo →</span>
           </a>
         </div>
       </section>
-
       <section class="soon">
-        <small>STAY TUNED</small>
+        <small>NOVEDADES</small>
         <h2>PRÓXIMAMENTE</h2>
-        <p>Más proyectos y novedades muy pronto.</p>
+        <p>Más ideas y herramientas en desarrollo.</p>
       </section>
 
       <div class="about-btn-wrap">
-        <button class="btn" onclick="toggleAbout(true)">Sobre mí →</button>
+        <button class="btn" onclick="verPerfil()">Sobre mí →</button>
       </div>
     </main>
 
-    <section id="about-view" class="hidden">
+    <section id="vista-perfil" class="hidden">
       <div style="max-width:760px;margin:20px auto 0;">
-        <button class="btn" style="padding:9px 18px;font-size:12px;" onclick="toggleAbout(false)">← Volver a proyectos</button>
+        <button class="btn" style="padding:9px 18px;font-size:12px;" onclick="verInicio()">← Volver</button>
       </div>
       <div class="about-box">
         <div class="profile-head">
-          <img class="avatar" src="https://github.com" alt="Sxbiax">
+          <img class="avatar" src="https://github.com" alt="Avatar Sxbiax">
           <div>
             <h2 style="margin:0 0 6px;font-size:32px;">Hola, soy Sxbiax 👋</h2>
-            <span style="color:#c9a6ff;font-size:12px;">Creador de SXProjects</span>
+            <span style="color:#c9a6ff;font-size:12px;">Fundador de SXProjects</span>
           </div>
         </div>
         <div class="bio">
-          <p>Programador creando software, herramientas y experiencias personalizadas bajo el universo <strong>SXProjects</strong>. Tecnología, diseño y creatividad en un solo lugar.</p>
-          <p>Me gusta experimentar con el código, modificar motores de videojuegos, diseñar interfaces oscuras y crear mis propias herramientas desde cero.</p>
-          <p>🌐 <strong>Página oficial:</strong> <a href="https://github.io" style="color:#c9a6ff;">sxbiaxprojects.github.io</a></p>
+          <p>Desarrollador creando aplicaciones, motores y utilidades a medida dentro de <strong>SXProjects</strong>.</p>
+          <p>Me dedico a programar desde cero, modificar motores de ritmo, diseñar interfaces oscuras y armar herramientas rápidas para la comunidad.</p>
+          <p>🌐 <strong>Sitio oficial:</strong> <a href="https://github.io" style="color:#c9a6ff;">sxbiaxprojects.github.io</a></p>
         </div>
         <div class="bio-grid">
-          <div class="bio-item"><h4>🎮 Juegos y Mods</h4><p>Motor personalizado para Friday Night Funkin' (Sxbiax Engine).</p></div>
-          <div class="bio-item"><h4>🌐 Software</h4><p>Navegador web propio (Chobiax) enfocado en velocidad y simplicidad.</p></div>
-          <div class="bio-item"><h4>🎨 Texturas</h4><p>Resource packs oscuros para Minecraft como GENESIS.</p></div>
-          <div class="bio-item"><h4>🛠️ Launchers</h4><p>Bootstrappers personalizados como Mistrap para Roblox.</p></div>
+          <div class="bio-item"><h4>🎮 Motores FNF</h4><p>Creación y ajuste de mecánicas en Sxbiax Engine.</p></div>
+          <div class="bio-item"><h4>🌐 Aplicaciones Web</h4><p>Desarrollo de navegadores propios como Chobiax.</p></div>
+          <div class="bio-item"><h4>🎨 Diseño Visual</h4><p>Estética oscura y texturas para Minecraft en GENESIS.</p></div>
+          <div class="bio-item"><h4>🛠️ Utilidades</h4><p>Lanzadores personalizados como Mistrap.</p></div>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>© 2026 <strong style="color:#b99be7;">SXPROJECTS</strong>. Todos los derechos reservados.</span>
-      <span>Made with creativity.</span>
+      <span>© 2026 <strong style="color:#b99be7;">SXPROJECTS</strong></span>
+      <span>Hecho con código y creatividad.</span>
     </footer>
   </div>
 
   <script>
-    function toggleAbout(show) {
-      document.getElementById('home-view').classList.toggle('hidden', show);
-      document.getElementById('about-view').classList.toggle('hidden', !show);
+    function verPerfil() {
+      document.getElementById('vista-inicio').classList.add('hidden');
+      document.getElementById('vista-perfil').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function verInicio() {
+      document.getElementById('vista-perfil').classList.add('hidden');
+      document.getElementById('vista-inicio').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
