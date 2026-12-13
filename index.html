@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090810">
   <meta name="google-site-verification" content="9BElzTeHjucfMdsl0whcRT24JxcIVYUPzbIDpZK9d9o" />
-  <meta name="description" content="SXProjects (sxbiaxprojects) — Proyectos, creaciones y experimentos: GENESIS, Chobiax, Claubiax, Mistrap y Sxbiax Engine.">
-  <meta name="keywords" content="sxbiaxprojects, SXProjects, Sxbiax Engine, GENESIS, Chobiax, Claubiax, Mistrap">
+  <meta name="description" content="SXProjects (sxbiaxprojects) — Proyectos, creaciones y experimentos: GENESIS, Chobiax, Claubiax, Mistrap, Sxbiax Engine, Sxbiax Client, Protocolo De Noche y SxbiaxBot.">
+  <meta name="keywords" content="sxbiaxprojects, SXProjects, Sxbiax Engine, GENESIS, Chobiax, Claubiax, Mistrap, Sxbiax Client, SxbiaxBot, Protocolo De Noche">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Science+Gothic&family=Shantell+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236b3ac7'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'%3ESX%3C/text%3E%3C/svg%3E">
   <title>SXProjects — Proyectos Oficiales</title>
   <style>
     :root { --bg:#090810; --line:rgba(174,126,255,.18); --purple:#a56cff; --muted:#aaa4ba; --white:#f7f3ff; }
@@ -52,6 +56,25 @@
     .bio-item h4 { margin:0 0 5px; font-size:14px; color:#e8d8ff; }
     .bio-item p { margin:0; font-size:12.5px; color:var(--muted); }
     footer { border-top:1px solid rgba(255,255,255,.07); padding:22px 0 28px; color:#777184; font-size:11px; display:flex; justify-content:space-between; }
+    h1, h2, h3, .brand span { font-family:"Science Gothic", Inter, system-ui, sans-serif; font-weight:400; }
+    h1 { letter-spacing:-.03em; }
+    h1 span { background:linear-gradient(100deg,#f9a8d4 5%,#c9a6ff 50%,#a56cff 95%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .card p, .intro, .bio p, .bio-item p { font-family:"Shantell Sans", Inter, system-ui, sans-serif; }
+    .tags { display:flex; flex-direction:column; align-items:flex-end; gap:7px; }
+    .tag { font-size:11px; padding:3px 11px; border-radius:999px; border:1px solid var(--line); color:#bba6d8; white-space:nowrap; }
+    .tag.live { color:#f9a8d4; border-color:#7a2a56; background:rgba(236,72,153,.08); }
+    .tag.dev { color:#c4b5fd; border-color:#4c3a8f; background:rgba(139,92,246,.1); }
+    .tag.old { opacity:.7; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+    .filters button { font:inherit; font-size:13px; color:var(--muted); background:none; border:1px solid var(--line); border-radius:999px; padding:6px 16px; cursor:pointer; }
+    .filters button[aria-pressed="true"] { color:var(--white); border-color:var(--purple); background:rgba(165,108,255,.16); }
+    .btn:hover { border-color:#f9a8d4; }
+    button:focus-visible, a:focus-visible { outline:2px solid #ec4899; outline-offset:3px; }
+    a.btn { text-decoration:none; display:inline-block; }
+    .about-btn-wrap { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+    .news { margin-top:44px; }
+    .credits-head { margin-top:26px; }
+    #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); padding:12px 20px; border-radius:14px; border:1px solid rgba(183,139,255,.5); background:rgba(15,13,24,.96); font-size:13px; text-align:center; max-width:90vw; }
     @media (max-width:650px) { .grid, .bio-grid { grid-template-columns:1fr; } .profile-head { flex-direction:column; text-align:center; } }
   </style>
 </head>
@@ -74,35 +97,71 @@
           <h2>Creaciones</h2>
           <p>Proyectos activos y anteriores.</p>
         </div>
+        <div class="filters" role="group" aria-label="Filtrar proyectos">
+          <button type="button" aria-pressed="true" data-f="all">Todos</button>
+          <button type="button" aria-pressed="false" data-f="minecraft">Minecraft</button>
+          <button type="button" aria-pressed="false" data-f="fnf">FNF</button>
+          <button type="button" aria-pressed="false" data-f="software">Software</button>
+        </div>
         <div class="grid">
-          <article class="card">
-            <div class="card-top"><div class="symbol">G</div><span class="status">Texturas MC</span></div>
+          <a href="https://modrinth.com/resourcepack/genesis-the_sebiax" target="_blank" rel="noopener" class="card" data-c="minecraft">
+            <div class="card-top"><div class="symbol">G</div><div class="tags"><span class="status">Texturas MC</span><span class="tag live">Disponible</span></div></div>
             <h3>GENESIS</h3>
-            <p>Paquete visual oscuro con acentos violetas para Minecraft.</p>
-          </article>
-          <article class="card">
-            <div class="card-top"><div class="symbol">C</div><span class="status">Navegador</span></div>
+            <p>Texture pack negro y violeta para Minecraft 1.21.4: menú, HUD, armas, armaduras, mobs y música.</p>
+            <span class="card-link">Ver en Modrinth →</span>
+          </a>
+          <a href="https://www.mediafire.com/file/io6wrnpm3l2ltj8/Chobiax-Setup.exe/file" target="_blank" rel="noopener" class="card" data-c="software">
+            <div class="card-top"><div class="symbol">C</div><div class="tags"><span class="status">Navegador</span><span class="tag live">Disponible</span></div></div>
             <h3>Chobiax</h3>
-            <p>Explorador web ligero diseñado a mi gusto.</p>
-          </article>
-          <article class="card">
-            <div class="card-top"><div class="symbol">CL</div><span class="status">Archivado</span></div>
+            <p>Navegador propio para Windows, basado en Chromium, con instalador visual, temas de color y bienvenida Normal o Gaming.</p>
+            <span class="card-link">Descargar para Windows (125 MB) →</span>
+          </a>
+          <article class="card" data-c="minecraft">
+            <div class="card-top"><div class="symbol">CL</div><div class="tags"><span class="status">Archivado</span><span class="tag old">Archivado</span></div></div>
             <h3>Claubiax</h3>
             <p>Antiguo pack de texturas para Minecraft ya descontinuado.</p>
           </article>
-          <article class="card">
-            <div class="card-top"><div class="symbol">M</div><span class="status">Launcher</span></div>
+          <article class="card" data-c="software">
+            <div class="card-top"><div class="symbol">M</div><div class="tags"><span class="status">Launcher</span><span class="tag dev">En desarrollo</span></div></div>
             <h3>Mistrap</h3>
             <p>Iniciador modificado para ejecutar Roblox.</p>
           </article>
-          <a href="https://github.com" target="_blank" class="card">
-            <div class="card-top"><div class="symbol">SX</div><span class="status">Motor FNF</span></div>
+          <a href="https://github.com/sxbiaxprojects/FNF-Sxbiax-Engine" target="_blank" rel="noopener" class="card" data-c="fnf">
+            <div class="card-top"><div class="symbol">SX</div><div class="tags"><span class="status">Motor FNF</span><span class="tag live">Beta</span></div></div>
             <h3>Sxbiax Engine</h3>
             <p>Versión personalizada de Psych Engine con mejoras propias.</p>
             <span class="card-link">Abrir repo →</span>
           </a>
+          <article class="card" data-c="minecraft">
+            <div class="card-top"><div class="symbol">SC</div><div class="tags"><span class="status">Cliente MC</span><span class="tag dev">En desarrollo</span></div></div>
+            <h3>Sxbiax Client</h3>
+            <p>Cliente PvP para Minecraft 1.8.9 hecho como mod de Forge, con menú propio y FPS optimizados.</p>
+          </article>
+          <article class="card" data-c="fnf">
+            <div class="card-top"><div class="symbol">PN</div><div class="tags"><span class="status">Mod FNF</span><span class="tag dev">En desarrollo</span></div></div>
+            <h3>Protocolo De Noche</h3>
+            <p>Mod de FNF basado en Myths of Tubbyland, con voces y videos propios.</p>
+          </article>
+          <article class="card" data-c="software">
+            <div class="card-top"><div class="symbol">SB</div><div class="tags"><span class="status">Bot Discord</span><span class="tag live">Activo</span></div></div>
+            <h3>SxbiaxBot</h3>
+            <p>Bot de Discord en Python con IA de Gemini y personalidad argentina.</p>
+          </article>
         </div>
       </section>
+      <section class="news">
+        <div class="section-head">
+          <h2>Novedades</h2>
+          <p>Lo último que salió.</p>
+        </div>
+        <div class="grid">
+          <div class="bio-item"><h4>Sxbiax Client 2.0</h4><p>Nueva versión del cliente PvP para Minecraft 1.8.9.</p></div>
+          <div class="bio-item"><h4>Sxbiax Engine en beta</h4><p>Beta publicada en GitHub, con logo y menú propios.</p></div>
+          <div class="bio-item"><h4>Chobiax con instalador</h4><p>Instalador visual y bienvenida con modo Normal o Gaming.</p></div>
+          <div class="bio-item"><h4>GENESIS en Modrinth</h4><p>Ya disponible para 1.21.4. La versión para 1.21.11 está en camino.</p></div>
+        </div>
+      </section>
+
       <section class="soon">
         <small>NOVEDADES</small>
         <h2>PRÓXIMAMENTE</h2>
@@ -111,6 +170,7 @@
 
       <div class="about-btn-wrap">
         <button class="btn" onclick="verPerfil()">Sobre mí →</button>
+        <a class="btn" href="https://discord.gg/8QFRDv2Fgr" target="_blank" rel="noopener">Unite al Discord →</a>
       </div>
     </main>
 
@@ -136,6 +196,17 @@
           <div class="bio-item"><h4>🌐 Aplicaciones Web</h4><p>Desarrollo de navegadores propios como Chobiax.</p></div>
           <div class="bio-item"><h4>🎨 Diseño Visual</h4><p>Estética oscura y texturas para Minecraft en GENESIS.</p></div>
           <div class="bio-item"><h4>🛠️ Utilidades</h4><p>Lanzadores personalizados como Mistrap.</p></div>
+          <div class="bio-item"><h4>⚔️ Cliente PvP</h4><p>Sxbiax Client para Minecraft 1.8.9 con Forge.</p></div>
+          <div class="bio-item"><h4>🤖 Bots</h4><p>SxbiaxBot, el bot de Discord con IA.</p></div>
+        </div>
+        <div class="section-head credits-head"><h2>Créditos</h2></div>
+        <div class="bio-grid" style="margin-top:12px;padding-top:0;border-top:0;">
+          <div class="bio-item"><h4>Psych Engine</h4><p>Base de Sxbiax Engine.</p></div>
+          <div class="bio-item"><h4>Myths of Tubbyland</h4><p>Mod original en el que se basa Protocolo De Noche.</p></div>
+          <div class="bio-item"><h4>lmonbryy</h4><p>Cover en español de Nocturnal Protocol.</p></div>
+          <div class="bio-item"><h4>OptiChromium y Supermium</h4><p>Base de Chobiax.</p></div>
+          <div class="bio-item"><h4>Oculie y Default Dark Mode</h4><p>Fuego bajo e interfaz oscura que usa GENESIS.</p></div>
+          <div class="bio-item"><h4>Belleven y Robleis</h4><p>Música de GENESIS.</p></div>
         </div>
       </div>
     </section>
@@ -146,7 +217,30 @@
     </footer>
   </div>
 
+  <div id="toast" class="hidden" role="status"></div>
+
   <script>
+    document.querySelectorAll('.filters button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        var f = b.dataset.f;
+        document.querySelectorAll('.card[data-c]').forEach(function (c) {
+          c.classList.toggle('hidden', !(f === 'all' || c.dataset.c === f));
+        });
+      });
+    });
+    var taps = 0, tt;
+    document.querySelector('.brand-mark').addEventListener('click', function () {
+      taps++;
+      if (taps === 9) {
+        taps = 0;
+        var t = document.getElementById('toast');
+        t.textContent = 'Gente, soy Sxbiax. Easter egg secreto, pa.';
+        t.classList.remove('hidden');
+        clearTimeout(tt);
+        tt = setTimeout(function () { t.classList.add('hidden'); }, 4000);
+      }
+    });
     function verPerfil() {
       document.getElementById('vista-inicio').classList.add('hidden');
       document.getElementById('vista-perfil').classList.remove('hidden');
